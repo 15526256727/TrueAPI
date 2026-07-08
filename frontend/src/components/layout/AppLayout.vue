@@ -1,7 +1,12 @@
 <template>
-  <div class="min-h-screen bg-gray-50 dark:bg-dark-950">
-    <!-- Background Decoration -->
-    <div class="pointer-events-none fixed inset-0 bg-mesh-gradient"></div>
+  <div class="min-h-screen bg-slate-50 dark:bg-dark-950">
+    <!-- Workspace background -->
+    <div class="pointer-events-none fixed inset-0 bg-mesh-gradient dark:bg-none"></div>
+    <!-- Dark mode ambient glow -->
+    <div class="pointer-events-none fixed inset-0 hidden dark:block">
+      <div class="absolute -right-64 -top-64 h-[500px] w-[500px] rounded-full bg-primary-500/[0.03] blur-[100px]"></div>
+      <div class="absolute -bottom-32 -left-32 h-[400px] w-[400px] rounded-full bg-primary-700/[0.03] blur-[80px]"></div>
+    </div>
 
     <!-- Sidebar -->
     <AppSidebar />
@@ -15,7 +20,7 @@
       <AppHeader />
 
       <!-- Main Content -->
-      <main class="p-4 md:p-6 lg:p-8">
+      <main class="p-4 md:p-6 lg:p-7">
         <slot />
       </main>
     </div>

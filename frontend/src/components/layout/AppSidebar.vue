@@ -8,24 +8,23 @@
   >
     <!-- Logo/Brand -->
     <div class="sidebar-header" :class="{ 'sidebar-header-collapsed': sidebarCollapsed }">
-      <!-- Custom Logo or Default Logo -->
       <router-link
         :to="homePath"
-        class="sidebar-logo flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl shadow-glow transition-opacity hover:opacity-80"
+        class="sidebar-logo flex items-center justify-center overflow-hidden rounded-lg transition-opacity hover:opacity-90"
+        :class="[
+          sidebarCollapsed
+            ? 'sidebar-logo-collapsed'
+            : usesDefaultBrandLogo
+              ? 'sidebar-logo-expanded'
+              : 'sidebar-logo-compact'
+        ]"
         @click="handleMenuItemClick(homePath)"
       >
-        <img v-if="settingsLoaded" :src="siteLogo || '/logo.png'" alt="Logo" class="h-full w-full object-contain" />
+        <img :src="sidebarLogoSrc" :alt="siteName" class="sidebar-logo-image" />
       </router-link>
-      <div class="sidebar-brand" :class="{ 'sidebar-brand-collapsed': sidebarCollapsed }" :aria-hidden="sidebarCollapsed ? 'true' : 'false'">
-        <router-link
-          :to="homePath"
-          class="sidebar-brand-title text-lg font-bold text-gray-900 transition-colors hover:text-primary-600 dark:text-white dark:hover:text-primary-400"
-          @click="handleMenuItemClick(homePath)"
-        >
-          {{ siteName }}
-        </router-link>
-        <!-- Version Badge -->
-        <VersionBadge :version="siteVersion" />
+      <div v-if="!usesDefaultBrandLogo" class="sidebar-brand" :class="{ 'sidebar-brand-collapsed': sidebarCollapsed }" :aria-hidden="sidebarCollapsed ? 'true' : 'false'">
+        <span class="sidebar-brand-title">{{ siteName }}</span>
+        <span class="sidebar-brand-subtitle">{{ siteSubtitle }}</span>
       </div>
     </div>
 
@@ -62,7 +61,7 @@
                 </span>
               </button>
               <!-- Children -->
-              <div v-if="!sidebarCollapsed && isGroupExpanded(item)" class="mb-1 ml-4 border-l border-gray-200 pl-2 dark:border-dark-600">
+              <div v-if="!sidebarCollapsed && isGroupExpanded(item)" class="mb-1 ml-4 border-l border-white/10 pl-2">
                 <router-link
                   v-for="child in item.children"
                   :key="child.path"
@@ -148,7 +147,7 @@
     </nav>
 
     <!-- Bottom Section -->
-    <div class="mt-auto border-t border-gray-100 p-3 dark:border-dark-800">
+    <div class="mt-auto border-t border-white/10 p-3">
       <!-- Theme Toggle -->
       <button
         @click="toggleTheme"
@@ -192,8 +191,8 @@ import { computed, h, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { useAdminSettingsStore, useAppStore, useAuthStore, useOnboardingStore } from '@/stores'
-import VersionBadge from '@/components/common/VersionBadge.vue'
 import { sanitizeSvg } from '@/utils/sanitize'
+import { sanitizeUrl } from '@/utils/url'
 import { FeatureFlags, makeSidebarFlag } from '@/utils/featureFlags'
 import { useBatchImageAccess } from '@/composables/useBatchImageAccess'
 
@@ -254,10 +253,15 @@ const homePath = computed(() => (isAdmin.value ? '/admin/dashboard' : '/dashboar
 const expandedGroups = ref<Set<string>>(new Set())
 
 // Site settings from appStore (cached, no flicker)
-const siteName = computed(() => appStore.siteName)
-const siteLogo = computed(() => appStore.siteLogo)
-const siteVersion = computed(() => appStore.siteVersion)
-const settingsLoaded = computed(() => appStore.publicSettingsLoaded)
+const siteName = computed(() => appStore.siteName || 'TrueAPI')
+const siteLogo = computed(() => sanitizeUrl(appStore.siteLogo || '', { allowRelative: true, allowDataUrl: true }))
+const resolvedSiteLogo = computed(() => siteLogo.value || '/logo.png')
+const usesDefaultBrandLogo = computed(() => resolvedSiteLogo.value === '/logo.png')
+const sidebarLogoSrc = computed(() => {
+  if (!usesDefaultBrandLogo.value) return resolvedSiteLogo.value
+  return sidebarCollapsed.value ? '/logo-mark.png' : '/logo-dark.png'
+})
+const siteSubtitle = computed(() => appStore.cachedPublicSettings?.site_subtitle || 'AI Gateway')
 
 // SVG Icon Components
 const DashboardIcon = {
@@ -929,8 +933,26 @@ onMounted(() => {
 
 <style scoped>
 .sidebar-logo {
-  flex: 0 0 2.25rem;
-  min-width: 2.25rem;
+  flex: 0 0 auto;
+  background: transparent;
+}
+
+.sidebar-logo-compact,
+.sidebar-logo-collapsed {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.sidebar-logo-expanded {
+  width: min(12.5rem, 100%);
+  aspect-ratio: 1492 / 377;
+}
+
+.sidebar-logo-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .sidebar-header-collapsed {
@@ -963,6 +985,22 @@ onMounted(() => {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  color: #f8fafc;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.sidebar-brand-subtitle {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #94a3b8;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  margin-top: 0.125rem;
 }
 
 .sidebar-link-collapsed {
@@ -997,14 +1035,14 @@ onMounted(() => {
   right: 0.75rem;
   top: 50%;
   height: 1px;
-  background: rgb(229 231 235);
+  background: rgba(148, 163, 184, 0.24);
   opacity: 0;
   transform: translateY(-50%);
   transition: opacity 0.18s ease;
 }
 
 .dark .sidebar-section-title::after {
-  background: rgb(55 65 81);
+  background: rgba(148, 163, 184, 0.24);
 }
 
 .sidebar-section-title-text-collapsed {

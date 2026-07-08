@@ -5,21 +5,19 @@ export default {
   theme: {
     extend: {
       colors: {
-        // 主色调 - Teal/Cyan 青色系
         primary: {
-          50: '#f0fdfa',
-          100: '#ccfbf1',
-          200: '#99f6e4',
-          300: '#5eead4',
-          400: '#2dd4bf',
-          500: '#14b8a6',
-          600: '#0d9488',
-          700: '#0f766e',
-          800: '#115e59',
-          900: '#134e4a',
-          950: '#042f2e'
+          50: '#ecfeff',
+          100: '#cffafe',
+          200: '#a5f3fc',
+          300: '#67e8f9',
+          400: '#22d3ee',
+          500: '#00a6b7',
+          600: '#008b99',
+          700: '#0e7490',
+          800: '#155e75',
+          900: '#164e63',
+          950: '#083344'
         },
-        // 辅助色 - 深蓝灰
         accent: {
           50: '#f8fafc',
           100: '#f1f5f9',
@@ -33,7 +31,6 @@ export default {
           900: '#0f172a',
           950: '#020617'
         },
-        // 深色模式背景
         dark: {
           50: '#f8fafc',
           100: '#f1f5f9',
@@ -67,20 +64,27 @@ export default {
       boxShadow: {
         glass: '0 8px 32px rgba(0, 0, 0, 0.08)',
         'glass-sm': '0 4px 16px rgba(0, 0, 0, 0.06)',
-        glow: '0 0 20px rgba(20, 184, 166, 0.25)',
-        'glow-lg': '0 0 40px rgba(20, 184, 166, 0.35)',
-        card: '0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.06)',
-        'card-hover': '0 10px 40px rgba(0, 0, 0, 0.08)',
+        glow: '0 0 20px rgba(0, 166, 183, 0.22)',
+        'glow-lg': '0 0 40px rgba(0, 166, 183, 0.3)',
+        'glow-primary': '0 0 60px rgba(0, 166, 183, 0.4), 0 0 120px rgba(0, 166, 183, 0.15)',
+        'glow-sm': '0 0 10px rgba(0, 166, 183, 0.15)',
+        card: '0 1px 2px rgba(15, 23, 42, 0.05)',
+        'card-hover': '0 12px 32px rgba(15, 23, 42, 0.08)',
+        'card-elevated': '0 20px 60px -15px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(0, 166, 183, 0.08)',
         'inner-glow': 'inset 0 1px 0 rgba(255, 255, 255, 0.1)'
       },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-        'gradient-primary': 'linear-gradient(135deg, #14b8a6 0%, #0d9488 100%)',
+        'gradient-primary': 'linear-gradient(135deg, #00a6b7 0%, #0e7490 100%)',
         'gradient-dark': 'linear-gradient(135deg, #1e293b 0%, #0f172a 100%)',
         'gradient-glass':
           'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%)',
         'mesh-gradient':
-          'radial-gradient(at 40% 20%, rgba(20, 184, 166, 0.12) 0px, transparent 50%), radial-gradient(at 80% 0%, rgba(6, 182, 212, 0.08) 0px, transparent 50%), radial-gradient(at 0% 50%, rgba(20, 184, 166, 0.08) 0px, transparent 50%)'
+          'linear-gradient(180deg, rgba(246, 248, 251, 0.96) 0%, rgba(241, 245, 249, 0.96) 100%)',
+        'gradient-hero-dark':
+          'radial-gradient(ellipse 80% 60% at 50% -20%, rgba(0, 166, 183, 0.15) 0%, transparent 70%), radial-gradient(ellipse 60% 50% at 80% 50%, rgba(14, 116, 144, 0.08) 0%, transparent 60%)',
+        'gradient-hero-light':
+          'radial-gradient(ellipse 80% 60% at 50% -20%, rgba(0, 166, 183, 0.08) 0%, transparent 70%), radial-gradient(ellipse 60% 50% at 80% 50%, rgba(14, 116, 144, 0.04) 0%, transparent 60%)'
       },
       animation: {
         'fade-in': 'fadeIn 0.3s ease-out',
@@ -90,7 +94,19 @@ export default {
         'scale-in': 'scaleIn 0.2s ease-out',
         'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
         shimmer: 'shimmer 2s linear infinite',
-        glow: 'glow 2s ease-in-out infinite alternate'
+        glow: 'glow 2s ease-in-out infinite alternate',
+        float: 'float 6s ease-in-out infinite',
+        'float-slow': 'float 8s ease-in-out infinite',
+        'float-delayed': 'float 7s ease-in-out 2s infinite',
+        'orb-drift': 'orbDrift 12s ease-in-out infinite',
+        'orb-drift-reverse': 'orbDrift 15s ease-in-out infinite reverse',
+        'pulse-ring': 'pulseRing 3s ease-out infinite',
+        'gradient-shift': 'gradientShift 8s ease-in-out infinite',
+        'scroll-reveal': 'scrollReveal 0.6s ease-out forwards',
+        'scroll-reveal-delayed': 'scrollReveal 0.6s 0.15s ease-out forwards',
+        'data-stream': 'dataStream 3s linear infinite',
+        'particle-float': 'particleFloat 20s linear infinite',
+        'terminal-glow': 'terminalGlow 3s ease-in-out infinite alternate'
       },
       keyframes: {
         fadeIn: {
@@ -118,8 +134,45 @@ export default {
           '100%': { backgroundPosition: '200% 0' }
         },
         glow: {
-          '0%': { boxShadow: '0 0 20px rgba(20, 184, 166, 0.25)' },
-          '100%': { boxShadow: '0 0 30px rgba(20, 184, 166, 0.4)' }
+          '0%': { boxShadow: '0 0 20px rgba(0, 166, 183, 0.22)' },
+          '100%': { boxShadow: '0 0 30px rgba(0, 166, 183, 0.34)' }
+        },
+        float: {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%': { transform: 'translateY(-20px)' }
+        },
+        orbDrift: {
+          '0%, 100%': { transform: 'translate(0, 0) scale(1)' },
+          '25%': { transform: 'translate(30px, -20px) scale(1.05)' },
+          '50%': { transform: 'translate(-10px, -40px) scale(0.95)' },
+          '75%': { transform: 'translate(-30px, 10px) scale(1.02)' }
+        },
+        pulseRing: {
+          '0%': { transform: 'scale(0.8)', opacity: '0.8' },
+          '50%': { transform: 'scale(1.1)', opacity: '0.3' },
+          '100%': { transform: 'scale(0.8)', opacity: '0.8' }
+        },
+        gradientShift: {
+          '0%, 100%': { backgroundPosition: '0% 50%' },
+          '50%': { backgroundPosition: '100% 50%' }
+        },
+        scrollReveal: {
+          '0%': { opacity: '0', transform: 'translateY(30px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' }
+        },
+        dataStream: {
+          '0%': { transform: 'translateY(-100%)' },
+          '100%': { transform: 'translateY(100%)' }
+        },
+        particleFloat: {
+          '0%': { transform: 'translateY(0) translateX(0)', opacity: '0' },
+          '10%': { opacity: '1' },
+          '90%': { opacity: '1' },
+          '100%': { transform: 'translateY(-100vh) translateX(50px)', opacity: '0' }
+        },
+        terminalGlow: {
+          '0%': { boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(0, 166, 183, 0.15), 0 0 40px rgba(0, 166, 183, 0.08)' },
+          '100%': { boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(0, 166, 183, 0.3), 0 0 80px rgba(0, 166, 183, 0.15)' }
         }
       },
       backdropBlur: {
